@@ -1,24 +1,112 @@
 % ============================================================================================
 % BAB III ANALISIS MASALAH
-% Pembagian subbab tidak rigid dan dapat bervariasi. Bab ini minimal berisi analisis kebutuhan
-% fungsional dan nonfungsional, analisis berbagai alternatif solusi yang dapat ditawarkan, dan
-% metode pemilihan solusi yang diusulkan.
 % ============================================================================================
 \chapter{ANALISIS MASALAH}
 \label{chap:analisis-masalah}
-\section{Analisis Kondisi Saat Ini}
-Menurut \textcite{laudon2020}, gambarkan terlebih dahulu model konseptual sistem yang ada saat ini. Model konseptual ini berisi berbagai komponen atau subsitem dan interaksi antarsubsistem tersebut. Setelah itu, berikan penjelasan tentang masalah yang ada pada sistem tersebut. Paragraf berikut berisi contoh penjabaran masalah sistem informasi fasilitas kesehatan untuk pasien \autocite{pressman2019}. 
-\section{Analisis Kebutuhan}
-\lipsum[4]
-\subsection{Identifikasi Masalah Pengguna}
-\lipsum[5]
-\subsection{Kebutuhan Fungsional}
-\lipsum[6]
-\subsection{Kebutuhan Nonfungsional}
-\lipsum[7]
 
-\section{Analisis Pemilihan Solusi}
-\subsection{Alternatif Solusi}
-\lipsum[8]
-\subsection{Analisis Penentuan Solusi}
-\lipsum[9]
+\section{Analisis Kondisi Saat Ini}
+
+Aplikasi pemantauan tumbuh kembang yang tersedia umumnya berhenti pada grafik standar WHO dan artikel edukasi umum. Orang tua, terutama ibu muda, tetap harus menerjemahkan sendiri apa arti garis grafik terhadap keputusan harian: menu apa, porsi berapa, seberapa sering makan, dan apa yang harus disesuaikan jika anak sedang sakit atau berat badan tidak naik.\autocite{WHO2006,UNICEF2019,UNICEF2023}
+
+Masalah di lapangan cukup konsisten: kualitas pengukuran sering tidak stabil, pencatatan tidak rutin, interpretasi indikator keliru (mis.\ BB/U dianggap sama dengan BB/TB), dan materi edukasi sulit diterapkan di rumah. Padahal \textit{growth faltering} paling sering muncul pada usia 6--23 bulan ketika kebutuhan energi dan mikronutrien meningkat tajam.\autocite{Victora2021,Black2013}
+
+Di luar aspek gizi, banyak keluarga belum memiliki akses informasi layanan sekitar, komunitas parenting, atau ruang tanya jawab yang dapat dipercaya. Di wilayah rentan, akses mendapat opini tenaga kesehatan juga terbatas, sehingga ibu bergantung pada sumber informasi yang belum tentu benar.
+
+
+\section{Analisis Kebutuhan}
+
+\subsection*{Kebutuhan dari Sudut Pengguna}
+
+Kebutuhan pengguna dapat diringkas sebagai berikut:
+
+\begin{itemize}
+  \item \textbf{Jembatan dari grafik ke tindakan.} Orang tua membutuhkan rekomendasi yang langsung dapat dipraktikkan: menu, porsi, tekstur, dan frekuensi makan.\autocite{UNICEF2019}
+  \item \textbf{Rekomendasi yang realistis secara lokal.} Keterbatasan bahan dan anggaran harus tercermin dalam saran yang diberikan.
+  \item \textbf{Panduan untuk kondisi harian.} Saat anak sakit ringan atau nafsu makan turun, dibutuhkan langkah singkat yang aman.\autocite{Black2013}
+  \item \textbf{Pemantauan tren yang lebih mudah.} Validasi input, penandaan nilai ekstrem, dan pengingat rutin.
+  \item \textbf{Edukasi yang ringkas dan dapat dipercaya.} Konten harus relevan dan bebas jargon.\autocite{WHO2006}
+  \item \textbf{Akses komunitas dan layanan sekitar.} Fasilitas kesehatan, posyandu, kelas parenting, dan kegiatan sosial perlu mudah ditemukan.
+  \item \textbf{Dukungan sosial dan akses opini ahli.} Banyak orang tua, terutama di daerah kurang terlayani, membutuhkan ruang aman untuk bertanya dengan tenaga kesehatan terverifikasi.
+  \item \textbf{Pengingat dan pencatatan.} Jadwal imunisasi, timbang/ukur, dan milestone anak perlu tersinkronisasi dalam satu profil.
+\end{itemize}
+
+
+\section{Kebutuhan Fungsional}
+
+Kebutuhan sistem disusun agar selaras dengan rancangan modul pada Bab~IV:
+
+\begin{enumerate}
+  \item \textbf{F1—Profil Data Terpadu Anak.} Menyimpan riwayat pertumbuhan, preferensi makan, alergi, penyakit ringan, interaksi konten, aktivitas komunitas, serta riwayat pengingat dan pencatatan.
+  \item \textbf{F2—Analisis Pertumbuhan \textit{Trend-aware}.} Perhitungan skor-$z$ WHO,\autocite{WHO2006} validasi input, deteksi perubahan antar kunjungan, dan klasifikasi status berbasis aturan.
+  \item \textbf{F3—Rekomendasi Nutrisi dan Menu.} Menu, porsi, tekstur, dan substitusi bahan lokal; termasuk opsi \textit{meal kit} jika tersedia.\autocite{UNICEF2019,PAHO2003}
+  \item \textbf{F4—Chatbot Kesehatan Terbatas.} Tanya jawab sederhana yang menjelaskan grafik, istilah, atau tips pemantauan dasar tanpa menyentuh diagnosis atau obat.
+  \item \textbf{F5—Konten Edukasi Terstruktur.} Artikel dan video yang dikurasi sesuai usia dan tema.
+  \item \textbf{F6—Modul Komunitas dan Layanan Sekitar.} Pencarian posyandu, puskesmas, kelas parenting, dan kegiatan komunitas terdekat.
+  \item \textbf{F7—Interaksi Sosial dengan Tenaga Kesehatan.} Forum terverifikasi untuk membaca jawaban dokter/perawat, diskusi topik, atau tanya singkat.
+  \item \textbf{F8—Pengingat dan \textit{Logging}.} Notifikasi imunisasi, timbang/ukur, dan catatan milestone yang bekerja dalam mode \textit{offline-first}.
+\end{enumerate}
+
+
+\section{Kebutuhan Nonfungsional}
+
+\begin{enumerate}
+  \item \textbf{N1—Kemudahan Penggunaan.} Akses fitur inti $\leq 3$ ketukan; istilah sederhana.
+  \item \textbf{N2—Akurasi.} Perhitungan mengikuti WHO, aturan gizi mengacu standar UNICEF/PAHO.\autocite{WHO2006,UNICEF2019,PAHO2003}
+  \item \textbf{N3—Performa dan Mode Luring.} Input pertumbuhan, grafik, rekomendasi dasar, dan pengingat tetap berfungsi tanpa internet.
+  \item \textbf{N4—Keamanan \& Privasi.} Enkripsi data, kontrol akses profil anak.
+  \item \textbf{N5—Lokalisasi.} Menu, bahan, konten, dan kalender layanan sesuai konteks Indonesia.\autocite{UNICEF2023}
+  \item \textbf{N6—Kemudahan Pemeliharaan.} Aturan dan katalog dapat diperbarui tanpa memengaruhi modul lain.
+  \item \textbf{N7—Efisiensi Biaya.} Data hemat; fitur inti tidak tergantung koneksi stabil.
+\end{enumerate}
+
+
+\section{Analisis Pendekatan Solusi}
+
+Tiga alternatif dipertimbangkan:
+
+\begin{itemize}
+  \item \textbf{A1—Content-only:} implementasi paling sederhana tetapi tetap membebani pengguna untuk interpretasi.
+  \item \textbf{A2—Rule-based Guidance:} status pertumbuhan dipetakan ke menu, porsi, dan langkah penyesuaian.\autocite{UNICEF2019,PAHO2003}
+  \item \textbf{A3—Data-driven:} personalisasi berbasis pola konsumsi, preferensi, harga, dan ketersediaan.\autocite{Black2013,UNICEF2023}
+\end{itemize}
+
+Pada tahap awal, pendekatan \textbf{A2} dipilih karena realistis dari sisi data, mudah diaudit oleh tenaga kesehatan, dan langsung mengatasi celah utama: grafik $\rightarrow$ tindakan.
+
+
+\section{Prioritas Kebutuhan (MoSCoW)}
+
+\begin{itemize}
+  \item \textbf{Must Have:} F1, F2, F3, F8, N2, N4
+  \item \textbf{Should Have:} F4, F5, F6, N1, N3
+  \item \textbf{Could Have:} Integrasi peta layanan kesehatan dan rekomendasi berbasis preferensi
+  \item \textbf{Won't Have (awal):} Personalisasi penuh berbasis harga real-time (menuju A3)
+\end{itemize}
+
+
+\section{Risiko dan Mitigasi}
+
+\begin{itemize}
+  \item \textbf{Salah ukur dan nilai ekstrem.}  
+  Mitigasi: validasi batas wajar, instruksi input, konfirmasi ulang.\autocite{Ulijaszek1999}
+
+  \item \textbf{Rekomendasi sulit dieksekusi.}  
+  Mitigasi: langkah 1--2 kalimat dengan takaran rumah tangga.
+
+  \item \textbf{Ketidaksesuaian bahan lokal.}  
+  Mitigasi: tabel substitusi bahan yang umum dan murah.\autocite{UNICEF2019}
+
+  \item \textbf{Privasi data anak.}  
+  Mitigasi: enkripsi, kontrol akses, dan kebijakan data jelas.
+
+  \item \textbf{Akses opini ahli terbatas.}  
+  Mitigasi: fitur interaksi sosial dengan tenaga kesehatan terverifikasi untuk memberi rujukan yang aman.
+
+  \item \textbf{Ketergantungan internet.}  
+  Mitigasi: desain \textit{offline-first} untuk fitur inti.
+\end{itemize}
+
+
+\section{Ringkasan}
+
+Masalah utama bukan kurangnya grafik, tetapi kurangnya jembatan menuju tindakan. Orang tua membutuhkan informasi yang terstruktur: analisis pertumbuhan yang mudah dipahami, rekomendasi menu yang realistis, akses konten edukasi dan komunitas, serta jalur aman untuk memperoleh opini ahli. Dengan pendekatan berbasis aturan yang dapat diaudit, sistem mampu memberi nilai praktis sejak awal sambil membuka peluang menuju personalisasi yang lebih kaya ketika data lapangan sudah mendukung.
+

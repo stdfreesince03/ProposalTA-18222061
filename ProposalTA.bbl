@@ -1,0 +1,523 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{cms/global//global/global}
+    \entry{Aqib2021}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6cef02cb295c00a7f7585cf7104d5d82}{%
+           family={Aqib},
+           familyi={A\bibinitperiod},
+           given={S.\bibnamedelimi M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{cf67975d4911a7e7beb3c6b0c275e087}
+      \strng{fullhash}{cf67975d4911a7e7beb3c6b0c275e087}
+      \strng{bibnamehash}{cf67975d4911a7e7beb3c6b0c275e087}
+      \strng{authorbibnamehash}{cf67975d4911a7e7beb3c6b0c275e087}
+      \strng{authornamehash}{cf67975d4911a7e7beb3c6b0c275e087}
+      \strng{authorfullhash}{cf67975d4911a7e7beb3c6b0c275e087}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{BMC Public Health}
+      \field{title}{Mobile nutrition counselling in low-resource settings: a mixed-methods evaluation}
+      \field{year}{2021}
+    \endentry
+    \entry{Black2013}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=ff1eee8fdeaa6021f7f01c8595186a54}{%
+           family={Black},
+           familyi={B\bibinitperiod},
+           given={R.\bibnamedelimi E.},
+           giveni={R\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3a8c33999fc96428a4ac1422644af1a8}{%
+           family={Victora},
+           familyi={V\bibinitperiod},
+           given={C.\bibnamedelimi G.},
+           giveni={C\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=94f48eccecdbaf38043d58460fb0441b}{%
+           family={Walker},
+           familyi={W\bibinitperiod},
+           given={S.\bibnamedelimi P.},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{7e125600b81bbe1e7d1243b35dfe80ff}
+      \strng{fullhash}{7e125600b81bbe1e7d1243b35dfe80ff}
+      \strng{bibnamehash}{7e125600b81bbe1e7d1243b35dfe80ff}
+      \strng{authorbibnamehash}{7e125600b81bbe1e7d1243b35dfe80ff}
+      \strng{authornamehash}{7e125600b81bbe1e7d1243b35dfe80ff}
+      \strng{authorfullhash}{7e125600b81bbe1e7d1243b35dfe80ff}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{The Lancet}
+      \field{number}{9890}
+      \field{title}{Maternal and child undernutrition and overweight in low-income and middle-income countries}
+      \field{volume}{382}
+      \field{year}{2013}
+      \field{pages}{427\bibrangedash 451}
+      \range{pages}{25}
+    \endentry
+    \entry{Chen2022}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5ecc04ab7cd8350e63b66dc42451fa3e}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{2b82141a6cdd6fa388208fc3caada893}
+      \strng{fullhash}{2b82141a6cdd6fa388208fc3caada893}
+      \strng{bibnamehash}{2b82141a6cdd6fa388208fc3caada893}
+      \strng{authorbibnamehash}{2b82141a6cdd6fa388208fc3caada893}
+      \strng{authornamehash}{2b82141a6cdd6fa388208fc3caada893}
+      \strng{authorfullhash}{2b82141a6cdd6fa388208fc3caada893}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Frontiers in Nutrition}
+      \field{title}{A personalized food recommendation framework for young children based on nutritional adequacy}
+      \field{year}{2022}
+    \endentry
+    \entry{DeweyBrown2003}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=ff0b6b5e1c95652ce70006952aef8c3e}{%
+           family={Dewey},
+           familyi={D\bibinitperiod},
+           given={K.\bibnamedelimi G.},
+           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8a000e5b6d186cacc9c365360f4322a4}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={K.\bibnamedelimi H.},
+           giveni={K\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{cd9c937932b1c0ffe24927e55f93d831}
+      \strng{fullhash}{cd9c937932b1c0ffe24927e55f93d831}
+      \strng{bibnamehash}{cd9c937932b1c0ffe24927e55f93d831}
+      \strng{authorbibnamehash}{cd9c937932b1c0ffe24927e55f93d831}
+      \strng{authornamehash}{cd9c937932b1c0ffe24927e55f93d831}
+      \strng{authorfullhash}{cd9c937932b1c0ffe24927e55f93d831}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Food and Nutrition Bulletin}
+      \field{number}{1}
+      \field{title}{Update on technical issues concerning complementary feeding of young children in developing countries and implications for intervention programs}
+      \field{volume}{24}
+      \field{year}{2003}
+      \field{pages}{5\bibrangedash 28}
+      \range{pages}{24}
+    \endentry
+    \entry{Lozoff2006}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=2eb5830da94f9069706324329f83a08d}{%
+           family={Lozoff},
+           familyi={L\bibinitperiod},
+           given={B.},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b965c5f170efd40d2b33c330941dc6b2}{%
+           family={Georgieff},
+           familyi={G\bibinitperiod},
+           given={M.\bibnamedelimi K.},
+           giveni={M\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0135f3e6d5b24d716ea41d24536759f8}
+      \strng{fullhash}{0135f3e6d5b24d716ea41d24536759f8}
+      \strng{bibnamehash}{0135f3e6d5b24d716ea41d24536759f8}
+      \strng{authorbibnamehash}{0135f3e6d5b24d716ea41d24536759f8}
+      \strng{authornamehash}{0135f3e6d5b24d716ea41d24536759f8}
+      \strng{authorfullhash}{0135f3e6d5b24d716ea41d24536759f8}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Seminars in Pediatric Neurology}
+      \field{number}{3}
+      \field{title}{Iron deficiency and brain development}
+      \field{volume}{13}
+      \field{year}{2006}
+      \field{pages}{158\bibrangedash 165}
+      \range{pages}{8}
+    \endentry
+    \entry{PAHO2003}{report}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=cf3b766a66e38aea83443e9ef975458d}{%
+           family={Organization},
+           familyi={O\bibinitperiod},
+           given={Pan\bibnamedelimb American\bibnamedelima Health},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8179b1fdebe9235e54501d2878c47e1b}{%
+           family={Organization},
+           familyi={O\bibinitperiod},
+           given={World\bibnamedelima Health},
+           giveni={W\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {PAHO / World Health Organization}%
+      }
+      \list{location}{1}{%
+        {Washington, D.C.}%
+      }
+      \strng{namehash}{79aa138baec49d3ba535ed4a5f7f1797}
+      \strng{fullhash}{79aa138baec49d3ba535ed4a5f7f1797}
+      \strng{bibnamehash}{79aa138baec49d3ba535ed4a5f7f1797}
+      \strng{authorbibnamehash}{79aa138baec49d3ba535ed4a5f7f1797}
+      \strng{authornamehash}{79aa138baec49d3ba535ed4a5f7f1797}
+      \strng{authorfullhash}{79aa138baec49d3ba535ed4a5f7f1797}
+      \field{sortinit}{O}
+      \field{sortinithash}{2cd7140a07aea5341f9e2771efe90aae}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Complementary feeding guidelines}
+      \field{title}{Guiding Principles for Complementary Feeding of the Breastfed Child}
+      \field{year}{2003}
+      \verb{urlraw}
+      \verb https://iris.paho.org/handle/10665.2/752
+      \endverb
+      \verb{url}
+      \verb https://iris.paho.org/handle/10665.2/752
+      \endverb
+    \endentry
+    \entry{Prado2014}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=b82f0a61150ab30961f57f0abb23da90}{%
+           family={Prado},
+           familyi={P\bibinitperiod},
+           given={E.\bibnamedelimi L.},
+           giveni={E\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ff0b6b5e1c95652ce70006952aef8c3e}{%
+           family={Dewey},
+           familyi={D\bibinitperiod},
+           given={K.\bibnamedelimi G.},
+           giveni={K\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c2457c93ddbd9d1a70cb5a3ee7c2047d}
+      \strng{fullhash}{c2457c93ddbd9d1a70cb5a3ee7c2047d}
+      \strng{bibnamehash}{c2457c93ddbd9d1a70cb5a3ee7c2047d}
+      \strng{authorbibnamehash}{c2457c93ddbd9d1a70cb5a3ee7c2047d}
+      \strng{authornamehash}{c2457c93ddbd9d1a70cb5a3ee7c2047d}
+      \strng{authorfullhash}{c2457c93ddbd9d1a70cb5a3ee7c2047d}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{BMJ}
+      \field{title}{Nutrition and brain development in early life}
+      \field{year}{2014}
+    \endentry
+    \entry{Taghvaei2022}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2c699af027b98023749e5a0c4d33f99b}{%
+           family={Taghvaei},
+           familyi={T\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c0ad1b8d6bba930be4302bf12347df3d}
+      \strng{fullhash}{c0ad1b8d6bba930be4302bf12347df3d}
+      \strng{bibnamehash}{c0ad1b8d6bba930be4302bf12347df3d}
+      \strng{authorbibnamehash}{c0ad1b8d6bba930be4302bf12347df3d}
+      \strng{authornamehash}{c0ad1b8d6bba930be4302bf12347df3d}
+      \strng{authorfullhash}{c0ad1b8d6bba930be4302bf12347df3d}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{JMIR mHealth and uHealth}
+      \field{title}{Context-aware mHealth nutrition support for child feeding practices}
+      \field{year}{2022}
+    \endentry
+    \entry{Ulijaszek1999}{article}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=65914fe68357039c6071b95b4f804461}{%
+           family={Ulijaszek},
+           familyi={U\bibinitperiod},
+           given={S.\bibnamedelimi J.},
+           giveni={S\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b995c9673e8eafe1a0cfbf08b7f0359c}{%
+           family={Kerr},
+           familyi={K\bibinitperiod},
+           given={D.\bibnamedelimi A.},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{2216e1bc5ecb6620fbbb74df09c7a8cf}
+      \strng{fullhash}{2216e1bc5ecb6620fbbb74df09c7a8cf}
+      \strng{bibnamehash}{2216e1bc5ecb6620fbbb74df09c7a8cf}
+      \strng{authorbibnamehash}{2216e1bc5ecb6620fbbb74df09c7a8cf}
+      \strng{authornamehash}{2216e1bc5ecb6620fbbb74df09c7a8cf}
+      \strng{authorfullhash}{2216e1bc5ecb6620fbbb74df09c7a8cf}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{British Journal of Nutrition}
+      \field{number}{3}
+      \field{title}{Anthropometric measurement error and the assessment of nutritional status}
+      \field{volume}{82}
+      \field{year}{1999}
+      \field{pages}{165\bibrangedash 177}
+      \range{pages}{13}
+    \endentry
+    \entry{UNICEF2021}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=d13783605ea066c4fee77fe8192de83a}{%
+           family={UNICEF},
+           familyi={U\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {UNICEF}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \strng{namehash}{d13783605ea066c4fee77fe8192de83a}
+      \strng{fullhash}{d13783605ea066c4fee77fe8192de83a}
+      \strng{bibnamehash}{d13783605ea066c4fee77fe8192de83a}
+      \strng{authorbibnamehash}{d13783605ea066c4fee77fe8192de83a}
+      \strng{authornamehash}{d13783605ea066c4fee77fe8192de83a}
+      \strng{authorfullhash}{d13783605ea066c4fee77fe8192de83a}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Improving Young Child Diets: A Manual for Improving Complementary Feeding}
+      \field{year}{2021}
+    \endentry
+    \entry{UNICEF2019}{report}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=d13783605ea066c4fee77fe8192de83a}{%
+           family={UNICEF},
+           familyi={U\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=8179b1fdebe9235e54501d2878c47e1b}{%
+           family={Organization},
+           familyi={O\bibinitperiod},
+           given={World\bibnamedelima Health},
+           giveni={W\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {UNICEF / World Health Organization}%
+      }
+      \list{location}{1}{%
+        {New York / Geneva}%
+      }
+      \strng{namehash}{7a7793b646097e2adc4d972b8a66e089}
+      \strng{fullhash}{7a7793b646097e2adc4d972b8a66e089}
+      \strng{bibnamehash}{7a7793b646097e2adc4d972b8a66e089}
+      \strng{authorbibnamehash}{7a7793b646097e2adc4d972b8a66e089}
+      \strng{authornamehash}{7a7793b646097e2adc4d972b8a66e089}
+      \strng{authorfullhash}{7a7793b646097e2adc4d972b8a66e089}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{IYCF global guidance}
+      \field{title}{Infant and Young Child Feeding: Key Facts and Practical Guidance}
+      \field{year}{2019}
+      \verb{urlraw}
+      \verb https://www.unicef.org/nutrition/infant-and-young-child-feeding
+      \endverb
+      \verb{url}
+      \verb https://www.unicef.org/nutrition/infant-and-young-child-feeding
+      \endverb
+    \endentry
+    \entry{UNICEF2023}{report}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=d13783605ea066c4fee77fe8192de83a}{%
+           family={UNICEF},
+           familyi={U\bibinitperiod}}}%
+        {{un=0,uniquepart=base,hash=8179b1fdebe9235e54501d2878c47e1b}{%
+           family={Organization},
+           familyi={O\bibinitperiod},
+           given={World\bibnamedelima Health},
+           giveni={W\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=eb963c1731cf870b94450df5798926ce}{%
+           family={Bank},
+           familyi={B\bibinitperiod},
+           given={World},
+           giveni={W\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{location}{1}{%
+        {New York}%
+      }
+      \strng{namehash}{629d05d891b109fb4695838d591fb526}
+      \strng{fullhash}{629d05d891b109fb4695838d591fb526}
+      \strng{bibnamehash}{629d05d891b109fb4695838d591fb526}
+      \strng{authorbibnamehash}{629d05d891b109fb4695838d591fb526}
+      \strng{authornamehash}{629d05d891b109fb4695838d591fb526}
+      \strng{authorfullhash}{629d05d891b109fb4695838d591fb526}
+      \field{sortinit}{U}
+      \field{sortinithash}{6901a00e45705986ee5e7ca9fd39adca}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Joint Child Malnutrition Estimates}
+      \field{title}{Levels and Trends in Child Malnutrition}
+      \field{year}{2023}
+    \endentry
+    \entry{Victora2021}{article}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3a8c33999fc96428a4ac1422644af1a8}{%
+           family={Victora},
+           familyi={V\bibinitperiod},
+           given={C.\bibnamedelimi G.},
+           giveni={C\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9fa3d954b8dfb4b0285e70313409703f}
+      \strng{fullhash}{9fa3d954b8dfb4b0285e70313409703f}
+      \strng{bibnamehash}{9fa3d954b8dfb4b0285e70313409703f}
+      \strng{authorbibnamehash}{9fa3d954b8dfb4b0285e70313409703f}
+      \strng{authornamehash}{9fa3d954b8dfb4b0285e70313409703f}
+      \strng{authorfullhash}{9fa3d954b8dfb4b0285e70313409703f}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{The Lancet}
+      \field{title}{Revisiting child growth faltering in low- and middle-income countries}
+      \field{year}{2021}
+    \endentry
+    \entry{WHO2006}{book}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=89a8ead4312d77005d0854fd8e4f4e99}{%
+           family={{WHO Multicentre Growth Reference Study Group}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Geneva}%
+      }
+      \list{publisher}{1}{%
+        {World Health Organization}%
+      }
+      \strng{namehash}{89a8ead4312d77005d0854fd8e4f4e99}
+      \strng{fullhash}{89a8ead4312d77005d0854fd8e4f4e99}
+      \strng{bibnamehash}{89a8ead4312d77005d0854fd8e4f4e99}
+      \strng{authorbibnamehash}{89a8ead4312d77005d0854fd8e4f4e99}
+      \strng{authornamehash}{89a8ead4312d77005d0854fd8e4f4e99}
+      \strng{authorfullhash}{89a8ead4312d77005d0854fd8e4f4e99}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{WHO Child Growth Standards: Methods and Development}
+      \field{year}{2006}
+      \verb{urlraw}
+      \verb https://www.who.int/tools/child-growth-standards
+      \endverb
+      \verb{url}
+      \verb https://www.who.int/tools/child-growth-standards
+      \endverb
+    \endentry
+    \entry{Zimmermann2009}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=5e7f47cd6d0376c1c54fbf63c0c2b926}{%
+           family={Zimmermann},
+           familyi={Z\bibinitperiod},
+           given={M.\bibnamedelimi B.},
+           giveni={M\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5e7f47cd6d0376c1c54fbf63c0c2b926}
+      \strng{fullhash}{5e7f47cd6d0376c1c54fbf63c0c2b926}
+      \strng{bibnamehash}{5e7f47cd6d0376c1c54fbf63c0c2b926}
+      \strng{authorbibnamehash}{5e7f47cd6d0376c1c54fbf63c0c2b926}
+      \strng{authornamehash}{5e7f47cd6d0376c1c54fbf63c0c2b926}
+      \strng{authorfullhash}{5e7f47cd6d0376c1c54fbf63c0c2b926}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{American Journal of Clinical Nutrition}
+      \field{number}{2}
+      \field{title}{Iodine deficiency in pregnancy and the effects of maternal iodine supplementation on the offspring: a review}
+      \field{volume}{89}
+      \field{year}{2009}
+      \field{pages}{668S\bibrangedash 672S}
+      \range{pages}{-1}
+    \endentry
+  \enddatalist
+  \missing{Cusick2016}
+  \missing{Griffiths2020}
+\endrefsection
+\endinput
+

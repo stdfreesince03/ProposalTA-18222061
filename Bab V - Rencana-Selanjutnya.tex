@@ -1,11 +1,158 @@
-% ==========================================
-% BAB V RENCANA SELANJUTNYA
-% ==========================================
+% ========================================================
+% BAB V – RENCANA SELANJUTNYA
+% ========================================================
 \chapter{RENCANA SELANJUTNYA}
 \label{chap:rencana-selanjutnya}
-Jelaskan secara detail langkah-langkah rencana selanjutnya, hal-hal yang diperlukan atau akan disiapkan, dan risiko dan mitigasinya, yang meliputi:
+
+Bab ini merangkum langkah pengembangan berikutnya setelah prototipe awal disusun.
+Rencana berfokus pada implementasi teknis, pengujian, serta risiko dan mitigasinya
+agar prototipe dapat berkembang menjadi sistem yang stabil dan layak uji pengguna.
+
+% ========================================================
+\section{Rencana Implementasi}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{image/gantt-chart.png}
+  \caption{Gantt chart rencana pengembangan}
+  \label{fig:gantt-chart}
+\end{figure}
+
+Rencana implementasi diarahkan untuk menghasilkan prototipe fungsional yang dapat
+dicoba pada skala kecil.Rencana \textit{timeline} pengembangan adalah 12 minggu.Kegiatan utama diringkas sebagai berikut:
+
 \begin{enumerate}
-\item	Rencana implementasi, termasuk alat dan bahan yang diperlukan, lingkungan, konfigurasi, biaya, dan sebagainya.
-\item	Desain pengujian dan evaluasi, misalnya metode verifikasi dan validasi.
-\item	Analisis risiko dan mitigasi, misalnya tindakan selanjutnya jika ada yang tidak berjalan sesuai rencana.
+
+  \item \textbf{Perancangan kerangka data terpadu anak}. 
+        Tahap awal mencakup penyusunan skema data terpusat yang menjadi fondasi seluruh modul:
+        riwayat antropometri, pola makan, preferensi, kondisi harian, interaksi konten,
+        serta metadata komunitas. Struktur ini harus konsisten lintas-modul dan menjadi
+        \emph{single source of truth}.
+
+  \item \textbf{Penyusunan aturan dasar (rule-base) untuk rekomendasi}. 
+        Aturan diturunkan dari standar WHO/UNICEF, meliputi pemetaan skor-$z$,
+        tren grafik, dan kondisi harian menuju rekomendasi operasional
+        (menu, porsi, tekstur, frekuensi, serta langkah penyesuaian saat sakit).
+        Aturan diuji secara bertahap menggunakan contoh kasus.
+
+  \item \textbf{Pengembangan dan penyempurnaan SLM lokal}. 
+        SLM dilatih ringan untuk tugas-tugas terbatas:
+        \begin{itemize}
+            \item merapikan bahasa (paraphrasing) dari hasil rule-base,
+            \item menjawab pertanyaan non-medis mengenai antarmuka,
+            \item memberikan penjelasan sederhana atas grafik dan istilah teknis.
+        \end{itemize}
+        \vspace{2mm}
+        Fine-tuning dilakukan menggunakan \emph{instruction-style dataset}
+        yang disusun dari kombinasi data sintetis dan materi edukasi resmi,
+        dengan pengawasan ketat agar tidak keluar dari batas non-diagnostik.
+
+  \item \textbf{Desain alur privasi dan penyimpanan}. 
+        Meliputi enkripsi data anak, pemisahan data identitas dari riwayat pertumbuhan,
+        pengaturan token akses, serta batasan pemanggilan SLM agar tidak memproses
+        data pribadi sensitif. Alur sinkronisasi offline–online juga ditetapkan
+        pada tahap ini.
+
+  \item \textbf{Pengembangan modul-modul inti}. 
+        Setiap modul dikembangkan mandiri menggunakan kerangka data terpadu:
+        \begin{itemize}
+            \item Modul pemantauan pertumbuhan (input–skor-$z$–grafik–tren).
+            \item Modul rekomendasi gizi berbasis aturan.
+            \item Modul konten edukasi dan kurasi artikel.
+            \item Modul komunitas dan pencarian layanan sekitar.
+            \item Modul pengingat dan pencatatan perubahan.
+            \item Modul chatbot terbatas (menggunakan SLM lokal + batasan domain).
+        \end{itemize}
+
+  \item \textbf{Integrasi lintas-modul}. 
+        Modul disatukan dalam satu alur aplikasi:
+        data profil mengalir ke analisis pertumbuhan,
+        hasil analisis dikirim ke rule-base,
+        rule-base menghasilkan rekomendasi,
+        dan SLM memformulasikan penjelasan singkat.
+        Konten edukasi, komunitas, dan pengingat terhubung pada profil yang sama.
+
+  \item \textbf{Evaluasi fungsional dan kualitas keluaran}. 
+        Pengujian dilakukan pada:
+        \begin{itemize}
+            \item ketepatan perhitungan skor-$z$,
+            \item konsistensi aturan rekomendasi,
+            \item kejelasan keluaran SLM (tidak keluar topik),
+            \item kelancaran alur data antar-modul,
+            \item kesiapan prototipe berjalan secara offline-first.
+        \end{itemize}
+
+  \item \textbf{Estimasi sumber daya dan batas proyek}. 
+        Tahap prototipe hanya membutuhkan server ringan, GPU kecil untuk fine-tuning SLM,
+        serta dataset terbatas (non-sensitif). Uji lapangan berskala besar dan integrasi
+        layanan kesehatan resmi akan menjadi tahap lanjutan di luar ruang lingkup.
 \end{enumerate}
+
+
+\section{Desain Pengujian dan Evaluasi}
+Tahap evaluasi dilakukan untuk memeriksa apakah prototipe berjalan sesuai rancangan.
+Dua bentuk pengujian diprioritaskan:
+
+\subsection{Pengujian Fungsional}
+Pengujian dilakukan untuk memastikan setiap modul bekerja sesuai alur.
+
+\begin{itemize}
+  \item Input pertumbuhan dan konversi skor-$z$.
+  \item Keluaran rekomendasi (menu, porsi, mode penyesuaian).
+  \item Fitur komunitas dan pencarian layanan sekitar.
+  \item Mekanisme pengingat dan pencatatan log.
+\end{itemize}
+
+\subsection{Evaluasi Pengguna (Usability)}
+Evaluasi dilakukan secara terbatas menggunakan metode sederhana:
+
+\begin{itemize}
+  \item \textbf{Think-aloud session}: 6–10 ibu/pengasuh mencoba prototipe.
+  \item \textbf{Tugas uji}: memasukkan data, membaca grafik, memahami rekomendasi,
+        dan mencari layanan komunitas.
+  \item \textbf{Metrik}: waktu penyelesaian tugas, tingkat kesalahan, dan kemudahan
+        memahami ringkasan rekomendasi.
+  \item \textbf{Kuesioner}: SUS (System Usability Scale) atau alternatif ringan.
+\end{itemize}
+
+Hasil evaluasi menjadi dasar perbaikan iterasi berikutnya.
+
+% ========================================================
+\section{Analisis Risiko dan Mitigasi}
+Tahap selanjutnya juga mempertimbangkan risiko yang mungkin muncul dalam pengembangan.
+
+\begin{itemize}
+  \item \textbf{R1 – Akurasi perhitungan pertumbuhan}.  
+        Kesalahan pada perhitungan skor-$z$ dapat menyebabkan interpretasi keliru.  
+        \textit{Mitigasi:} gunakan tabel referensi WHO resmi, validasi silang
+        terhadap sampel data uji.
+
+  \item \textbf{R2 – Rekomendasi tidak sesuai konteks}.  
+        Aturan mungkin belum mencakup semua variasi kasus.  
+        \textit{Mitigasi:} uji dengan berbagai skenario, tambah aturan substitusi,
+        konsultasi pakar gizi.
+
+  \item \textbf{R3 – Beban kognitif pengguna}.  
+        Ringkasan yang terlalu teknis menyulitkan ibu muda dengan literasi beragam.  
+        \textit{Mitigasi:} uji kartu rekomendasi pada pengguna, sederhanakan bahasa,
+        perbanyak contoh nyata.
+
+  \item \textbf{R4 – Kualitas data uji terbatas}.  
+        Uji coba kecil mungkin tidak mewakili semua konteks.  
+        \textit{Mitigasi:} kumpulkan variasi data dummy, perluas profil kasus.
+
+  \item \textbf{R5 – Kesiapan teknis modul komunitas}.  
+        Fitur yang melibatkan lokasi dan layanan sekitar berpotensi gagal bila data
+        tidak konsisten.  
+        \textit{Mitigasi:} buat versi minimal (MVP) dengan data terkurasi terlebih dahulu.
+\end{itemize}
+
+% ========================================================
+\section{Ringkasan}
+Tahap berikutnya menargetkan integrasi modul, penyusunan basis data, dan
+penyempurnaan antarmuka sebagai fondasi uji fungsional dan usability. Evaluasi
+awal dilakukan dengan sampel kecil untuk melihat alur penggunaan, memahami
+bagian yang masih membingungkan, serta memastikan rekomendasi tampil jelas dan
+dapat diikuti. Risiko utama berkaitan dengan akurasi perhitungan, kelengkapan
+aturan, dan variasi konteks pengguna, sehingga mitigasinya difokuskan pada
+verifikasi teknis dan iterasi desain berbasis umpan balik.

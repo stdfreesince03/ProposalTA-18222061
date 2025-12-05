@@ -2,8 +2,155 @@
 % BAB IV DESAIN KONSEP SOLUSI
 % ==========================================
 \chapter{DESAIN KONSEP SOLUSI}
-\label{chap:desain-konsep-solusi}
-Ilustrasikan desain konsep solusi dalam bentuk model konseptual dan penjelasan secara ringkas, 
-beserta perbedaannya dengan sistem saat ini. Ilustrasi harus dapat dibandingkan (\textit{before} and \textit{after}). 
-Karena masih berupa proposal, bab ini hanya berisi gambar desain konsep solusi tersebut dan 
-penjelasan perbandingannya dengan gambar sistem yang ada saat ini (yang tergambar di awal Bab \ref{chap:analisis-masalah}).
+\label{chap:perancangan-sistem}
+
+
+% ------------------------------------------------
+% IV.1 Profil Data Terpadu Anak
+% ------------------------------------------------
+\section{Profil Data Terpadu Anak}
+Profil data terpadu menjadi dasar seluruh fitur dalam sistem. Setiap anak memiliki satu profil yang berfungsi sebagai pusat informasi—mirip konsep \textit{digital twin}. Data yang disimpan mencakup identitas dasar, riwayat pertumbuhan, catatan kesehatan ringan, preferensi makan, interaksi konten, serta aktivitas yang dicatat orang tua. Dengan satu skema yang sama untuk semua modul, aplikasi tidak perlu memindahkan atau menggandakan data antar­fitur.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.5]{image/digital-twin-core.png}
+  \caption{Skema profil data terpadu anak dan hubungan ke modul-modul utama.}
+  \label{fig:digital-twin-core}
+\end{figure}
+
+Dalam penggunaan luring, aplikasi menyimpan sebagian informasi penting (misalnya riwayat pertumbuhan terbaru) ke basis data lokal agar proses input dan pemantauan tetap bisa dilakukan. Saat koneksi kembali tersedia, perubahan disinkronkan menggunakan mekanisme \textit{upsert} sederhana untuk menjaga konsistensi antara data lokal dan server.
+
+% ------------------------------------------------
+% IV.2 Lapisan Small Language Model (SLM) Lokal
+% ------------------------------------------------
+\section{Lapisan Small Language Model Lokal}
+SLM digunakan untuk merapikan penjelasan yang dihasilkan modul—bukan untuk mengambil keputusan medis. Model kecil seperti Phi-3.5 dipilih karena relatif ringan, dapat dijalankan dalam bentuk kuantisasi, dan cukup untuk menyusun teks pendek berdasarkan data yang diberikan sistem.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[scale=0.85]{image/phi35-benchmark.png}
+  \caption{Benchmark model Phi 3.5 dibanding model-model lain.}
+  \label{fig:benchmark-slm}
+\end{figure}
+
+Pemanggilan model dilakukan dengan pola terstruktur: modul menyusun ringkasan data (misalnya status pertumbuhan atau alasan rekomendasi makanan), lalu SLM diminta menyusunnya menjadi kalimat yang mudah dibaca. Model tidak diberi akses langsung ke basis data; semua konteks disiapkan oleh aplikasi terlebih dahulu. Pada perangkat yang tidak mampu menjalankan model, aplikasi otomatis kembali ke kalimat berbasis aturan.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{image/slm-integration.png}
+  \caption{Lapisan SLM lokal sebagai perapih bahasa untuk berbagai modul.}
+  \label{fig:slm-layer}
+\end{figure}
+
+% ------------------------------------------------
+% IV.3 Modul Analisis Pertumbuhan
+% ------------------------------------------------
+\section{Modul Analisis Pertumbuhan}
+Modul analisis pertumbuhan memproses input antropometri, menghitung Z-score WHO, memeriksa perubahan antar kunjungan, lalu menetapkan status pertumbuhan menggunakan aturan deterministik. Hasil akhirnya berupa kartu insight yang berisi status, alasan singkat, dan saran pemantauan ringan. Jika SLM aktif, kartu ini ditambah satu paragraf penjelasan yang dirapikan model.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{image/growth-flowchart.png}
+  \caption{Alur proses analisis pertumbuhan dari input hingga kartu insight.}
+  \label{fig:growth-flow}
+\end{figure}
+
+Struktur data yang digunakan modul—berat, tinggi, lingkar kepala, perubahan Z-score, riwayat sakit singkat, pola makan, dan batasan nutrisi—tetap sama dengan skema pada profil anak sehingga setiap kunjungan dapat langsung tersimpan sebagai riwayat yang berkelanjutan.
+
+Estimasi tinggi berbasis kamera tersedia sebagai fitur opsional. Prosesnya menggunakan model \textit{pose estimation} untuk mengambil titik kunci tubuh lalu mengonversi jarak piksel ke ukuran nyata menggunakan objek referensi. Nilai ini ditandai sebagai perkiraan dan tidak menggantikan pengukuran klinis.
+
+Status pertumbuhan ditentukan oleh aturan yang memadukan skor-Z dan perubahan trennya. Pendekatan ini memastikan konsistensi hasil dan memudahkan evaluasi. Modul tidak menampilkan diagnosis apa pun; fungsinya hanya membantu pemantauan pertumbuhan secara rutin di rumah.
+
+% ------------------------------------------------
+% IV.4 Modul Nutrisi dan Layanan Makanan
+% ------------------------------------------------
+\section{Modul Nutrisi dan Layanan Makanan}
+Modul nutrisi menyajikan rekomendasi resep dan pilihan \textit{meal kit} berdasarkan profil anak. Pemilihan dilakukan melalui penyaringan sederhana: usia, tahap MPASI, alergi, kondisi sakit ringan, batas biaya, dan waktu memasak. Aplikasi menampilkan kartu menu berisi alasan rekomendasi dan detail resep. Jika mode daring aktif, kartu yang sama dapat menampilkan opsi pemesanan paket siap masak dari mitra.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{image/meal-recommendation-flow.png}
+  \caption{Alur penyaringan rekomendasi menu berbasis profil anak.}
+  \label{fig:meal-flow}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{image/meal-service-architecture.png}
+  \caption{Arsitektur modul nutrisi dan meal kit.}
+  \label{fig:meal-architecture}
+\end{figure}
+
+Desain teknis dibuat sederhana: aplikasi klien menyimpan sebagian katalog resep untuk mode luring, sementara backend menyediakan daftar menu lengkap dan—jika fitur meal kit diaktifkan—mengurus permintaan ke mitra. Jalur pemesanan dijaga tetap satu arah melalui backend, tanpa membuka akses langsung antara pengguna dan pihak ketiga.
+
+% ------------------------------------------------
+% IV.5 Modul Chatbot Kesehatan Terbatas
+% ------------------------------------------------
+\section{Modul Chatbot Kesehatan Terbatas}
+Chatbot berfungsi sebagai kanal tanya jawab ringan untuk orang tua. Fokusnya adalah menjelaskan ulang data yang sudah dihitung sistem, memberi klarifikasi istilah antarmuka, atau membantu mengingatkan jadwal yang sudah dicatat. Chatbot tidak memberikan diagnosis, tidak menyarankan obat, dan tidak mengambil keputusan medis.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{image/chatbot-routing-architecture.png}
+  \caption{Arsitektur modul chatbot dan proses perutean pertanyaan.}
+  \label{fig:chatbot-routing}
+\end{figure}
+
+Sebelum pertanyaan diteruskan ke model bahasa, sistem menjalankan proses perutean singkat. Router memeriksa apakah pertanyaan terkait profil anak, hanya bersifat edukasi umum, atau menyentuh risiko klinis. Pertanyaan yang aman dapat dijawab oleh SLM lokal, sementara pertanyaan edukasi umum boleh diarahkan ke LLM awan tanpa membawa data pribadi. Pertanyaan yang berpotensi klinis langsung dijawab dengan pesan templat yang mengarahkan pengguna ke tenaga kesehatan.
+
+% ------------------------------------------------
+% IV.6 Modul Konten Edukasi
+% ------------------------------------------------
+\section{Modul Konten Edukasi}
+
+Modul konten edukasi menyediakan artikel, video singkat, dan infografik yang dikurasi dari sumber tepercaya seperti Kemenkes, IDAI, dan UNICEF. Konten tidak disalin ke aplikasi; hanya metadata dan tautan yang disimpan sehingga beban penyimpanan tetap ringan dan hak cipta tetap aman. Pengguna membaca ringkasan di aplikasi, lalu diarahkan ke sumber asli bila ingin penjelasan lebih lengkap.
+
+Konten dapat difilter berdasarkan usia anak, tema (nutrisi, stimulasi, kesehatan, parenting), dan format. Aplikasi juga menyimpan interaksi sederhana seperti konten yang disimpan atau sering dibuka untuk memberi rekomendasi yang lebih relevan, tanpa menggunakan algoritma yang kompleks.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{image/content-architecture.png}
+  \caption{Diagram alur konten edukasi dan mekanisme rekomendasi.}
+  \label{fig:content-architecture}
+\end{figure}
+
+Alur teknis modul ini cukup ringan: backend menyimpan daftar konten beserta tag, aplikasi memanggil endpoint seperti \texttt{/content?topic=nutrition} sesuai kebutuhan, dan hasilnya ditampilkan sebagai kartu ringkasan. Pola ini menjaga aplikasi tetap responsif meski koneksi tidak stabil, dan memungkinkan pembaruan konten tanpa memperbarui aplikasi.
+
+% ------------------------------------------------
+% IV.7 Modul Komunitas dan Layanan Sekitar
+% ------------------------------------------------
+\section{Modul Komunitas dan Layanan Sekitar}
+
+Modul ini membantu orang tua mencari layanan yang relevan di sekitar tempat tinggal, seperti posyandu, puskesmas, klinik tumbuh kembang, kelas parenting, atau kelompok bermain. Informasi ditampilkan berdasarkan lokasi pengguna (dengan izin GPS), usia anak, dan jenis kegiatan yang diminati.
+
+Backend memanggil layanan pihak ketiga (misalnya Google Places atau basis data fasilitas kesehatan pemerintah), kemudian mengembalikan daftar lokasi beserta jarak, estimasi waktu tempuh, dan jadwal jika tersedia. Aplikasi hanya menampilkan hasil dengan tampilan yang konsisten dan menyediakan tombol untuk membuka rute di aplikasi Maps.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.78\textwidth]{image/community-architecture.png}
+  \caption{Arsitektur modul komunitas dan layanan sekitar.}
+  \label{fig:community-flow}
+\end{figure}
+
+Pendekatan ini membuat modul komunitas bersifat informatif, bukan media sosial. Aplikasi hanya mempermudah pencarian layanan yang sudah ada, sehingga orang tua dapat menemukan kelas stimulasi, jadwal posyandu, atau kegiatan parenting tanpa harus mencari secara manual dari banyak sumber.
+
+% ------------------------------------------------
+% IV.8 Modul Interaksi Sosial dengan Tenaga Kesehatan
+% ------------------------------------------------
+\section{Modul Interaksi Sosial dengan Tenaga Kesehatan}
+
+Modul ini menambahkan fitur sosial yang mempertemukan orang tua dengan tenaga kesehatan terverifikasi (misalnya dokter anak, bidan, ahli gizi). Tujuannya bukan memberikan layanan konsultasi medis penuh, tetapi menyediakan ruang edukatif yang lebih interaktif.
+
+Tenaga kesehatan memiliki profil khusus di aplikasi dan dapat membuat posting edukasi, klarifikasi isu kesehatan anak, atau menanggapi pertanyaan terbuka dari pengguna. Pertanyaan yang muncul biasanya bersifat umum—misalnya tips MPASI, pola tidur bayi, atau cara memantau tanda bahaya—dan tidak menyertakan data pribadi anak.
+
+Interaksi ini bersifat satu-ke-banyak (publik) sehingga aman dari sisi privasi dan tidak masuk ranah diagnosis individual. Orang tua bisa membaca jawaban dari berbagai tenaga kesehatan, mendiskusikan topik yang sedang ramai, atau mengikuti akun profesional tertentu sebagai sumber bacaan rutin.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=0.78\textwidth]{image/sme-module.png}
+  \caption{Modul interaksi sosial dengan tenaga kesehatan}
+  \label{fig:sme-flow}
+\end{figure}
+
+Secara teknis, modul ini dapat dibangun dengan sistem posting sederhana di backend: satu endpoint untuk membuat posting oleh tenaga kesehatan, satu endpoint untuk komentar atau pertanyaan, dan mekanisme moderasi dasar. Semua posting tetap berada dalam batas edukasi, dan aplikasi menampilkan peringatan bahwa jawaban tidak menggantikan konsultasi medis langsung.
+
